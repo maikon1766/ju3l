@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR"><head><link rel="manifest" href="sk-app.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="sk-icone-192.png"><script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sk-app-sw.js").catch(function(){})});</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>Cesta de Ideias</title>
+
+<!-- 🧺 Cesta de Ideias 22/12-D · um arquivo só · SEM IA · junta códigos + o que você quer de cada um → pacote .zip com PEDIDO.md -->
+<style>
+:root{--bg:#f6f8fa;--pa:#fff;--fg:#1f2328;--mut:#57606a;--li:#d0d7de;--az:#0969da;--azc:#ddf4ff;--ok:#1a7f37;--er:#cf222e;color-scheme:light}
+html,body{overscroll-behavior:none}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:var(--fg)}
+button{padding:8px 12px;border-radius:10px;border:1px solid var(--li);background:var(--pa);cursor:pointer}
+.forte{background:var(--az);border-color:var(--az);color:#fff}
+.peq{padding:4px 9px;font-size:13px}
+input,select,textarea{width:100%;padding:9px;border-radius:10px;border:1px solid var(--li);background:#fff}
+textarea{resize:vertical}
+header{position:sticky;top:0;z-index:5;background:var(--pa);border-bottom:1px solid var(--li);padding:8px 10px}
+header h1{font-size:17px;margin:0}
+header .st{font-size:12px;color:var(--mut)}
+main{max-width:820px;margin:0 auto;padding:10px 10px 90px}
+.card{background:var(--pa);border:1px solid var(--li);border-radius:12px;padding:12px;margin-bottom:10px}
+.card h2{font-size:15px;margin:0 0 8px}
+.mut{color:var(--mut);font-size:13px}
+.lin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.campo{display:flex;gap:6px;align-items:flex-start;margin:6px 0}.campo textarea{flex:1}
+.campo button{flex:0 0 auto}
+.cod{border-left:4px solid var(--az)}
+.cod .topo{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cod .topo b{flex:1 1 160px;overflow-wrap:anywhere;font:600 14px ui-monospace,Consolas,monospace}
+.pri{display:flex;gap:4px;flex-wrap:wrap}.pri button{padding:4px 9px;font-size:13px;border-radius:999px}
+.pri button.on{background:var(--azc);border-color:var(--az);color:var(--az);font-weight:600}
+.gravando{background:var(--er)!important;border-color:var(--er)!important;color:#fff!important}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--pa);border-top:1px solid var(--li);padding:8px 10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.painel{position:fixed;inset:0;z-index:20;background:var(--pa);display:flex;flex-direction:column}.painel[hidden]{display:none}
+.pcab{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--li)}.pcab b{flex:1;overflow-wrap:anywhere}
+.pcorpo{flex:1;overflow:auto;padding:10px}
+pre.ver{margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 ui-monospace,Consolas,monospace}
+#pTeste{z-index:25}#pTeste .pcab{flex-wrap:wrap}#tErro{background:#ffebe9;color:var(--er);font-size:13px;padding:6px 10px;border-bottom:1px solid #ffcecb;white-space:pre-wrap;max-height:30vh;overflow:auto}#tErro[hidden]{display:none}#tFrame{flex:1;width:100%;border:0;background:#fff}.okb.on{background:#dafbe1;border-color:var(--ok);color:var(--ok);font-weight:600}
+.blk{border:1px solid var(--li);border-radius:10px;margin:6px 0;background:#fff}.blk.on{border-color:var(--ok);background:#f6fff8}
+.blk .bt{display:flex;gap:6px;align-items:center;padding:7px 9px;flex-wrap:wrap}.blk .bt b{flex:1 1 150px;overflow-wrap:anywhere;font:600 13px ui-monospace,Consolas,monospace}
+.blk pre{margin:0;padding:8px;border-top:1px solid var(--li);max-height:45vh;overflow:auto;white-space:pre;font:12px/1.4 ui-monospace,Consolas,monospace;background:#f6f8fa}
+.blk textarea{margin:0 8px 8px;width:calc(100% - 16px)}.tag{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--azc);color:var(--az)}
+#aviso{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:9px 14px;border-radius:10px;display:none;z-index:50;max-width:92vw;font-size:14px}
+</style></head><body>
+<header><h1>🧺 Cesta de Ideias</h1><div class="st" id="st">sem IA · tudo se salva sozinho neste aparelho</div></header>
+<main>
+ <div class="card">
+  <h2>🎯 O app que eu quero</h2>
+  <input id="nome" placeholder="Nome do app novo (ex.: Meu Chat Ideal)">
+  <div class="campo"><textarea id="objetivo" rows="4" placeholder="O que ele tem que fazer, do jeito que você explicar (pode falar 🎤)."></textarea><button data-mic="objetivo" title="Falar">🎤</button></div>
+  <div class="campo"><textarea id="naoquero" rows="2" placeholder="O que eu NÃO quero (ex.: tema escuro, tela que trava, janelinha, gastar crédito…)"></textarea><button data-mic="naoquero">🎤</button></div>
+  <label class="mut">Onde vai rodar</label>
+  <div class="pri" id="onde"><button data-o="celular">📱 Celular (APK/PWA)</button><button data-o="pc">💻 PC (programa)</button><button data-o="ambos">📱💻 Os dois</button></div>
+ </div>
+
+ <div class="card">
+  <h2>🧩 Os códigos de onde tirar as ideias <span class="mut" id="nCod"></span></h2>
+  <div class="lin"><button class="forte" id="bAdd">📎 Pôr códigos</button><button id="bColar">📋 Colar um código</button><input type="file" id="fAdd" multiple hidden></div>
+  <p class="mut" style="margin:0">HTML, JS, CSS, TSX, MD, TXT ou .zip (um projeto inteiro vira um item). Em cada um, escreva o que tem de bom e o que você quer dele.</p>
+ </div>
+ <div id="codigos"></div>
+</main>
+<div id="barra">
+ <button id="bPedido">👁 Ver o pedido</button>
+ <button class="forte" id="bZip">📦 Baixar pacote para o Claude</button>
+ <button id="bMais">⋯</button>
+</div>
+
+<div class="painel" id="pVer" hidden><div class="pcab"><b id="verNome"></b><button id="verX">✕</button></div><div class="pcorpo"><pre class="ver" id="verTxt"></pre></div></div>
+<div class="painel" id="pTeste" hidden><div class="pcab"><b id="tNome"></b><select id="tPag" style="width:auto;max-width:45vw" hidden></select><button id="tRe" title="Recarregar">🔄</button><button id="tAba" title="Abrir em outra aba">↗</button><button id="tX">✕</button></div><div id="tErro" hidden></div><iframe id="tFrame" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"></iframe></div>
+<div class="painel" id="pPed" hidden><div class="pcab"><b id="pdNome"></b><button class="forte" id="pdTestar">▶ Testar os 📌</button><button id="pdX">✕</button></div>
+ <div style="padding:8px 10px;border-bottom:1px solid var(--li);display:flex;gap:6px;flex-wrap:wrap"><select id="pdArq" style="flex:1 1 200px"></select><input id="pdBusca" placeholder="🔎 procurar pedaço" style="flex:1 1 140px"></div>
+ <div class="pcorpo"><p class="mut" id="pdInfo" style="margin:0 0 6px"></p><div id="pdLista"></div></div></div>
+<div class="painel" id="pMais" hidden><div class="pcab"><b>⋯ Mais</b><button id="maisX">✕</button></div><div class="pcorpo" style="max-width:720px">
+ <div class="card"><h2>💾 Guardar e continuar depois</h2><p class="mut">O pacote .zip também serve de backup: importe ele aqui para continuar de onde parou.</p>
+  <div class="lin"><button id="bImpZip">📂 Importar um pacote .zip</button><input type="file" id="fImpZip" accept=".zip" hidden></div></div>
+ <div class="card"><h2>📲 Virar app (PWA)</h2><p class="mut">Baixa um .zip com index.html + manifest + sw + ícone. Publique (GitHub Pages, seu Hub) ou use no seu montador de APK. Instalado, funciona sem internet.</p>
+  <div class="lin"><button id="bPwa">📲 Baixar como app (PWA)</button></div></div>
+ <div class="card"><h2>🧹 Começar outra cesta</h2><div class="lin"><button id="bLimpar">🧹 Apagar tudo desta cesta</button></div><p class="mut">Pergunta antes. Dica: baixe o pacote antes.</p></div>
+ <div class="card"><h2>❓ Como usar</h2><ol style="margin:0;padding-left:20px">
+  <li>Em <b>🎯</b> conte o app que você quer (e o que NÃO quer).</li>
+  <li><b>📎 Pôr códigos</b>: os arquivos de onde tirar as ideias.</li>
+  <li><b>🧩 Pedaços</b>: separa o código em blocos (funções, telas, estilos). Marque <b>📌 Quero este</b> e escreva o que quer daquele pedaço.</li>
+  <li><b>🧪 Sintaxe</b>: confere se o código está bem escrito (linha do erro) e se falta alguma função ligada. Sem IA.</li>
+  <li>Em 🧩, <b>▶ Testar os 📌</b> roda só os pedaços marcados; se faltar um vizinho, ele diz qual marcar.</li>
+  <li><b>▶ Testar</b>: abre o código rodando (projeto React/TSX: prévia aproximada, precisa de internet) (como o playground), para ver se é o certo. Depois marque <b>✅ Conferido</b>.</li>
+  <li>Em cada código: <b>⭐ o que tem de bom</b> e <b>🎯 o que quero dele</b>. Marque se é <b>essencial</b>.</li>
+  <li><b>👁 Ver o pedido</b> mostra tudo junto, organizado.</li>
+  <li><b>📦 Baixar pacote</b> e mande o .zip para o Claude: vai com os códigos e o PEDIDO.md explicando tudo.</li></ol>
+  <p class="mut">🎤 Se o microfone daqui não funcionar (APK/PC), use o microfone do <b>teclado</b> do celular — funciona em qualquer caixa de texto.</p></div>
+</div></div>
+<div id="aviso"></div>
+
+<script>
+(function(){'use strict';
+const FONTE='<!doctype html>\n'+document.documentElement.outerHTML;   // para o "virar app"
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function aviso(t,ms){const a=$('#aviso');a.textContent=t;a.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.style.display='none',ms||3000)}
+/* ---------- guardar (IndexedDB: aguenta códigos grandes) ---------- */
+let db=null;const MEM={};
+function abrirDB(){return db?Promise.resolve(db):new Promise(ok=>{try{const r=indexedDB.open('cesta-ideias',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;ok(db)};r.onerror=()=>ok(null)}catch(e){ok(null)}})}
+async function guardar(k,v){const d=await abrirDB();if(!d){MEM[k]=v;return}return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=ok})}
+async function ler(k){const d=await abrirDB();if(!d)return MEM[k];return new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)})}
+let C={nome:'',objetivo:'',naoquero:'',onde:'ambos',codigos:[]};
+let tSalvar=null;function salvar(){clearTimeout(tSalvar);tSalvar=setTimeout(async()=>{await guardar('cesta',C);$('#st').textContent='💾 salvo '+new Date().toLocaleTimeString('pt-BR')+' · sem IA'},400)}
+/* ---------- topo ---------- */
+['nome','objetivo','naoquero'].forEach(id=>$('#'+id).addEventListener('input',()=>{C[id]=$('#'+id).value;salvar()}));
+$('#onde').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;C.onde=b.dataset.o;pintarOnde();salvar()};
+function pintarOnde(){document.querySelectorAll('#onde button').forEach(b=>b.classList.toggle('on',b.dataset.o===C.onde))}
+/* ---------- códigos ---------- */
+const TEXTO=/\.(html?|css|m?jsx?|cjs|tsx?|json|md|txt|py|sh|vue|svelte)$/i,PULAR=/(^|\/)(node_modules|\.git|dist|build|\.cache)\//;
+function carregarZip(){return window.JSZip?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=()=>no(new Error('para .zip precisa de internet na 1ª vez'));document.head.appendChild(s)})}
+const novoId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+$('#bAdd').onclick=()=>$('#fAdd').click();
+$('#fAdd').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0;
+ for(const f of fs){try{
+  if(/\.zip$/i.test(f.name)){await carregarZip();const z=await JSZip.loadAsync(f),arq={};const ps=[];z.forEach((p,o)=>{if(!o.dir&&TEXTO.test(p)&&!PULAR.test('/'+p))ps.push([p,o])});for(const[p,o]of ps)arq[p]=await o.async('string');
+   C.codigos.push({id:novoId(),nome:f.name,tipo:'projeto',arquivos:arq,bom:'',quero:'',pri:'bom'});n++}
+  else if(TEXTO.test(f.name)||f.size<2e6){C.codigos.push({id:novoId(),nome:f.name,tipo:'arquivo',texto:await f.text(),bom:'',quero:'',pri:'bom'});n++}
+ }catch(er){aviso('❌ '+f.name+': '+er.message,6000)}}
+ salvar();pintar();if(n)aviso('📎 '+n+' código(s) na cesta. Agora escreva o que quer de cada um.')};
+$('#bColar').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}t=prompt('Cole o código aqui (ou ele já veio da área de transferência):',t.slice(0,100000))||'';if(!t.trim())return;
+ const nome=(prompt('Nome para este código (ex.: chat-leve.html):','codigo-'+(C.codigos.length+1)+'.html')||'').trim()||'codigo.txt';C.codigos.push({id:novoId(),nome,tipo:'arquivo',texto:t,bom:'',quero:'',pri:'bom'});salvar();pintar()};
+const tam=c=>c.tipo==='projeto'?Object.values(c.arquivos).reduce((a,t)=>a+t.length,0):c.texto.length;
+function pintar(){$('#nCod').textContent=C.codigos.length?'('+C.codigos.length+')':'';
+ $('#codigos').innerHTML=C.codigos.map((c,i)=>'<div class="card cod" data-id="'+c.id+'"><div class="topo"><b>'+(c.tipo==='projeto'?'📦 ':'📄 ')+esc(c.nome)+'</b><span class="mut">'+Math.round(tam(c)/1024*10)/10+' KB'+(c.tipo==='projeto'?' · '+Object.keys(c.arquivos).length+' arquivos':'')+'</span>'+
+  '<button class="peq forte" data-testar="1">▶ Testar</button><button class="peq" data-sint="1">🧪 Sintaxe</button><button class="peq" data-ped="1">🧩 Pedaços'+((c.pedacos||[]).length?' ('+c.pedacos.length+' 📌)':'')+'</button><button class="peq" data-ver="1">👁</button><button class="peq" data-sobe="1"'+(i?'':' disabled')+'>⬆</button><button class="peq" data-del="1">🗑</button></div>'+
+  '<div class="campo"><textarea rows="2" data-f="bom" placeholder="⭐ O que tem de BOM neste código (ex.: a voz, o jeito do chat, o terminal…)">'+esc(c.bom)+'</textarea><button data-mic="1" data-f2="bom">🎤</button></div>'+
+  '<div class="campo"><textarea rows="2" data-f="quero" placeholder="🎯 O que eu QUERO que ele faça no app novo">'+esc(c.quero)+'</textarea><button data-mic="1" data-f2="quero">🎤</button></div>'+
+  '<div class="pri"><button class="okb'+(c.ok?' on':'')+'" data-ok="1">'+(c.ok?'✅ Conferido: é este':'☐ Conferi que é este')+'</button></div><div class="pri" style="margin-top:6px">'+[['essencial','🔴 Essencial'],['bom','🟡 Bom ter'],['talvez','⚪ Talvez']].map(([v,n])=>'<button data-pri="'+v+'" class="'+(c.pri===v?'on':'')+'">'+n+'</button>').join('')+'</div></div>').join('')}
+$('#codigos').addEventListener('input',e=>{const t=e.target.closest('textarea[data-f]');if(!t)return;const c=C.codigos.find(x=>x.id===t.closest('[data-id]').dataset.id);c[t.dataset.f]=t.value;salvar()});
+$('#codigos').onclick=e=>{const card=e.target.closest('[data-id]');if(!card)return;const i=C.codigos.findIndex(x=>x.id===card.dataset.id),c=C.codigos[i];const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del){if(confirm('Tirar "'+c.nome+'" da cesta?')){C.codigos.splice(i,1);salvar();pintar()}return}
+ if(b.dataset.sobe&&i>0){C.codigos.splice(i-1,0,C.codigos.splice(i,1)[0]);salvar();pintar();return}
+ if(b.dataset.pri){c.pri=b.dataset.pri;salvar();pintar();return}
+ if(b.dataset.ok){c.ok=!c.ok;salvar();pintar();return}
+ if(b.dataset.testar){testar(c);return}
+ if(b.dataset.ped){abrirPedacos(c);return}
+ if(b.dataset.sint){testarSintaxe(c);return}
+ if(b.dataset.ver){$('#verNome').textContent=c.nome;$('#verTxt').textContent=c.tipo==='projeto'?Object.keys(c.arquivos).sort().join('\n'):c.texto;$('#pVer').hidden=false;return}
+ if(b.dataset.mic){ouvir(card.querySelector('textarea[data-f="'+b.dataset.f2+'"]'),b)}};
+$('#verX').onclick=()=>$('#pVer').hidden=true;
+/* ---------- 🧩 Pedaços (sem IA): separa o código em blocos para você marcar o que quer ---------- */
+function profundidades(t){// profundidade de chaves no começo de cada linha (pula textos e comentários)
+ const out=[0];let d=0,i=0,n=t.length,q=null;
+ while(i<n){const ch=t[i],nx=t[i+1];
+  if(q){if(ch==='\\'){i+=2;continue}if(ch===q){q=null}else if(ch==='\n')out.push(d);i++;continue}
+  if(ch==='/'&&nx==='/'){while(i<n&&t[i]!=='\n')i++;continue}
+  if(ch==='/'&&nx==='*'){i+=2;while(i<n&&!(t[i]==='*'&&t[i+1]==='/')){if(t[i]==='\n')out.push(d);i++}i+=2;continue}
+  if(ch==='"'||ch==="'"||ch==='`'){q=ch;i++;continue}
+  if(ch==='{')d++;else if(ch==='}')d=Math.max(0,d-1);else if(ch==='\n')out.push(d);i++}
+ out.push(d);return out}
+const RE_DECL=/^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?(?:function\s*\*?\s*([A-Za-z_$][\w$]*)|class\s+([A-Za-z_$][\w$]*)|(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=|(?:interface|type|enum)\s+([A-Za-z_$][\w$]*)|([A-Za-z_$][\w$.]*)\s*=\s*(?:async\s*)?(?:function|\())/;
+function blocosJS(t,base){const L=t.split('\n'),P=profundidades(t),achados=[];
+ const tenta=nivel=>{const r=[];for(let i=0;i<L.length;i++){if(P[i]!==nivel)continue;const m=L[i].match(RE_DECL);if(!m)continue;const nome=m[1]||m[2]||m[3]||m[4]||m[5];
+   let fim=i;for(let j=i;j<L.length;j++){fim=j;const dep=P[j+1]==null?nivel:P[j+1];if(dep<=nivel&&(j>i||/[;}]\s*$|\)\s*$/.test(L[j])||dep===nivel&&!/[{(,=]\s*$/.test(L[j])))break}
+   const tipo=/^\s*(export\s+)?(default\s+)?(async\s+)?function|=>|=\s*(async\s*)?function/.test(L[i]+(L[i+1]||''))?(/^[A-Z]/.test(nome)?'componente':'função'):/class/.test(L[i])?'classe':/interface|type|enum/.test(L[i])?'tipo':'valor';
+   r.push({nome,tipo,de:base+i+1,ate:base+fim+1,codigo:L.slice(i,fim+1).join('\n')});i=fim}return r};
+ let nvU=0;for(let nv=0;nv<=2;nv++){const r=tenta(nv);if(r.length>=2||nv===2&&r.length){achados.push(...r);nvU=nv;break}}
+ // ⚙️ código solto: o que não está dentro de nenhuma função (ex.: ligar o botão na função)
+ const coberto=new Set();achados.forEach(b=>{for(let l=b.de-base-1;l<=b.ate-base-1;l++)coberto.add(l)});let g=null;const fecha=()=>{if(g){const cod=L.slice(g.i,g.f+1).join('\n');if(cod.trim())achados.push({nome:'⚙️ código solto: '+L[g.i].trim().slice(0,40),tipo:'solto',de:base+g.i+1,ate:base+g.f+1,codigo:cod});g=null}};
+ for(let i=0;i<L.length;i++){if(coberto.has(i)||P[i]!==nvU||!L[i].trim()||/^\s*(\/\/|\/\*|\*)/.test(L[i])&&!/\*\/\s*\S/.test(L[i])){if(L[i].trim()||coberto.has(i))fecha();continue}let f=i;while(f+1<L.length&&(P[f+1]>nvU))f++;
+  if(nvU>0&&/^\s*(\}\s*\)|\(\s*function|\(\s*\(|['"]use strict)/.test(L[i])&&f===i){fecha();continue}
+  if(!g)g={i,f};else g.f=f;i=f}fecha();
+ return achados}
+function blocosCSS(t,base){const L=t.split('\n'),P=profundidades(t),r=[];for(let i=0;i<L.length;i++){if(P[i]!==0||!L[i].trim()||!/[{]/.test(L[i]))continue;let fim=i;for(let j=i;j<L.length;j++){fim=j;if((P[j+1]==null?0:P[j+1])===0)break}
+ r.push({nome:L[i].replace(/\{.*$/,'').trim().slice(0,70)||'(estilo)',tipo:'estilo',de:base+i+1,ate:base+fim+1,codigo:L.slice(i,fim+1).join('\n')});i=fim}return r}
+function blocosMD(t){const L=t.split('\n'),r=[];let ini=0,nome='(começo)';const fecha=f=>{if(f>ini)r.push({nome,tipo:'parte',de:ini+1,ate:f,codigo:L.slice(ini,f).join('\n')})};L.forEach((l,i)=>{if(/^#{1,4}\s/.test(l)){fecha(i);ini=i;nome=l.replace(/^#+\s*/,'')}});fecha(L.length);return r}
+function blocosDe(nome,t){const linhaDe=pos=>t.slice(0,pos).split('\n').length-1;
+ if(/\.(html?|vue|svelte)$/i.test(nome)){const r=[];let m;const re=/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+  while((m=re.exec(t))){if(/\bsrc=/.test(m[2]))continue;const ini=m.index+m[0].indexOf('>')+1,base=linhaDe(ini);r.push(...(m[1].toLowerCase()==='style'?blocosCSS(m[3],base):blocosJS(m[3],base)))}
+  const corpo=t.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');const b=corpo.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+  const ord={tela:0,componente:1,'função':2,classe:3,valor:4,tipo:5,solto:6,estilo:9};r.sort((a,b)=>(ord[a.tipo]-ord[b.tipo])||a.de-b.de);r.unshift({nome:'📄 a tela (HTML sem scripts e estilos)',tipo:'tela',de:1,ate:t.split('\n').length,codigo:(b?b[1]:corpo).replace(/\n\s*\n+/g,'\n').trim()});return r}
+ if(/\.(css|scss|less)$/i.test(nome))return blocosCSS(t,0);
+ if(/\.(m?jsx?|cjs|tsx?)$/i.test(nome))return blocosJS(t,0);
+ if(/\.md$/i.test(nome))return blocosMD(t);
+ return[{nome:'(arquivo inteiro)',tipo:'arquivo',de:1,ate:t.split('\n').length,codigo:t}]}
+let pdAtual=null;
+function arquivosDe(c){return c.tipo==='projeto'?c.arquivos:{[c.nome]:c.texto}}
+function abrirPedacos(c){const arq=arquivosDe(c),nomes=Object.keys(arq).filter(n=>!/\.(json|lock|svg)$/i.test(n)||/package\.json$/.test(n)).sort((a,b)=>(/(^|\/)App\.[jt]sx$/i.test(b)-/(^|\/)App\.[jt]sx$/i.test(a))||(/(^|\/)(index|main)\.[a-z]+$/i.test(b)-/(^|\/)(index|main)\.[a-z]+$/i.test(a))||a.localeCompare(b));
+ pdAtual={c,arq};c.pedacos=c.pedacos||[];$('#pdNome').textContent='🧩 '+c.nome;
+ const marc=n=>c.pedacos.filter(x=>x.arq===n).length;
+ $('#pdArq').innerHTML=nomes.map(n=>'<option value="'+esc(n)+'">'+esc(n)+(marc(n)?'  ·  📌'+marc(n):'')+'</option>').join('');$('#pdArq').hidden=nomes.length<2;
+ $('#pdBusca').value='';$('#pPed').hidden=false;pintarPedacos()}
+function pintarPedacos(){const{c,arq}=pdAtual,n=$('#pdArq').value||Object.keys(arq)[0],t=arq[n]||'',q=$('#pdBusca').value.trim().toLowerCase();
+ const bl=blocosDe(n,t).filter(b=>!q||b.nome.toLowerCase().includes(q)||b.codigo.toLowerCase().includes(q));pdAtual.bl=bl;pdAtual.n=n;
+ $('#pdInfo').textContent=bl.length+' pedaço(s) em '+n+' · 📌 marcados no total: '+c.pedacos.length+'. Toque 👁 para ver o código, 📌 para marcar e escreva o que quer dele.';
+ $('#pdLista').innerHTML=bl.map((b,i)=>{const m=c.pedacos.find(x=>x.arq===n&&x.nome===b.nome&&x.de===b.de);return '<div class="blk'+(m?' on':'')+'" data-i="'+i+'"><div class="bt"><b>'+esc(b.nome)+'</b><span class="tag">'+b.tipo+'</span><span class="mut">linhas '+b.de+'–'+b.ate+'</span><button class="peq" data-v>👁</button><button class="peq'+(m?' forte':'')+'" data-m>'+(m?'📌 Marcado':'📌 Quero este')+'</button></div>'+
+  (m?'<textarea rows="2" data-nota placeholder="O que eu quero DESTE pedaço (o formato, a cor, a função, juntar com…)">'+esc(m.nota||'')+'</textarea>':'')+'<pre hidden></pre></div>'}).join('')||'<p class="mut">Nenhum pedaço achado. Use 👁 do card para ver o arquivo inteiro.</p>'}
+$('#pdArq').onchange=pintarPedacos;$('#pdBusca').oninput=()=>{clearTimeout(pintarPedacos.t);pintarPedacos.t=setTimeout(pintarPedacos,250)};
+$('#pdX').onclick=()=>{$('#pPed').hidden=true;pintar()};
+$('#pdLista').onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;const b=pdAtual.bl[+d.dataset.i],{c}=pdAtual,n=pdAtual.n;
+ if(e.target.closest('[data-v]')){const pre=d.querySelector('pre');pre.hidden=!pre.hidden;if(!pre.hidden)pre.textContent=b.codigo;return}
+ if(e.target.closest('[data-m]')){const k=c.pedacos.findIndex(x=>x.arq===n&&x.nome===b.nome&&x.de===b.de);
+  if(k>=0){if((c.pedacos[k].nota||'').trim()&&!confirm('Desmarcar este pedaço? (o que você escreveu nele some)'))return;c.pedacos.splice(k,1)}else c.pedacos.push({arq:n,nome:b.nome,tipo:b.tipo,de:b.de,ate:b.ate,nota:'',codigo:b.codigo});
+  salvar();const y=$('#pPed .pcorpo').scrollTop;pintarPedacos();$('#pPed .pcorpo').scrollTop=y;const ta=$('#pdLista [data-i="'+d.dataset.i+'"] textarea');if(ta)ta.focus()}};
+$('#pdLista').addEventListener('input',e=>{const ta=e.target.closest('[data-nota]');if(!ta)return;const b=pdAtual.bl[+ta.closest('[data-i]').dataset.i],m=pdAtual.c.pedacos.find(x=>x.arq===pdAtual.n&&x.nome===b.nome&&x.de===b.de);if(m){m.nota=ta.value;salvar()}});
+/* ---------- 🧪 Testar sintaxe e ligação (sem IA) ---------- */
+const CDN_ACORN='https://cdn.jsdelivr.net/npm/acorn@8.14.0/dist/acorn.js';
+function carregarLib(src,ok){return ok()?Promise.resolve(true):new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=()=>r(!!ok());s.onerror=()=>r(false);document.head.appendChild(s)})}
+function semTextos(t){// troca textos e comentários por espaços (mantém as linhas) para não confundir a busca
+ let o='',i=0,n=t.length;while(i<n){const ch=t[i],nx=t[i+1];
+  if(ch==='/'&&nx==='/'){while(i<n&&t[i]!=='\n'){o+=' ';i++}continue}
+  if(ch==='/'&&nx==='*'){while(i<n&&!(t[i]==='*'&&t[i+1]==='/')){o+=t[i]==='\n'?'\n':' ';i++}o+='  ';i+=2;continue}
+  if(ch==='/'){let k=o.length-1;while(k>=0&&/\s/.test(o[k]))k--;const ant=k<0?'':o[k];const pal=/(return|typeof|case|in|of)$/.test(o.slice(Math.max(0,k-6),k+1));
+   if(!ant||'(,=:[!&|?{};+-*%<>~^'.includes(ant)||pal){o+=' ';i++;let cls=false;while(i<n&&t[i]!=='\n'){const c2=t[i];if(c2==='\\'){o+='  ';i+=2;continue}if(c2==='[')cls=true;else if(c2===']')cls=false;else if(c2==='/'&&!cls)break;o+=' ';i++}o+=' ';i++;continue}}
+  if(ch==='"'||ch==="'"||ch==='`'){const q=ch;o+=' ';i++;while(i<n&&t[i]!==q){if(t[i]==='\\'){o+='  ';i+=2;continue}o+=t[i]==='\n'?'\n':' ';i++}o+=' ';i++;continue}
+  o+=ch;i++}return o}
+function equilibrio(t){const st=[],par={')':'(',']':'[','}':'{'},L=semTextos(t).split('\n');
+ for(let l=0;l<L.length;l++)for(const ch of L[l]){if('([{'.includes(ch))st.push([ch,l+1]);else if(par[ch]){const u=st.pop();if(!u||u[0]!==par[ch])return{linha:l+1,msg:'"'+ch+'" fechando sem ter aberto (ou fechando o errado)'}}}
+ if(st.length){const u=st[st.length-1];return{linha:u[1],msg:'"'+u[0]+'" aberto aqui e nunca fechado'}}return null}
+function checarJS(t){const mod=/^\s*(import|export)\b/m.test(t);
+ if(window.acorn){try{acorn.parse(t,{ecmaVersion:'latest',sourceType:mod?'module':'script',allowHashBang:true,allowReturnOutsideFunction:true,allowAwaitOutsideFunction:true});return null}catch(e){return{linha:e.loc?e.loc.line:0,col:e.loc?e.loc.column+1:0,msg:e.message.replace(/\s*\(\d+:\d+\)$/,'')}}}
+ if(!mod){try{new Function(t);return null}catch(e){const q=equilibrio(t);return{linha:q?q.linha:0,msg:e.message+(q?' · provável: '+q.msg:'')}}}
+ return equilibrio(t)}
+function checarTS(t,nome){if(!window.ts)return equilibrio(t);const r=ts.transpileModule(t,{fileName:nome,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2019}});const d=(r.diagnostics||[])[0];if(!d)return null;
+ const lc=d.file?ts.getLineAndCharacterOfPosition(d.file,d.start):{line:-1,character:-1};return{linha:lc.line+1,col:lc.character+1,msg:ts.flattenDiagnosticMessageText(d.messageText,' ')}}
+const RESERV=new Set('var let const if for while switch catch function return typeof new await async super import export class constructor require define do else case delete void in of instanceof yield with throw try finally this'.split(' '));
+function nomesCriados(txt,set,cru){if(!cru)nomesCriados(txt,set,true);const t=cru?txt:semTextos(txt),add=s=>s.split(/[^\w$]+/).forEach(x=>{if(x&&/^[A-Za-z_$]/.test(x))set.add(x)});let m;
+ const R=[/\bfunction\s*\*?\s*([A-Za-z_$][\w$]*)/g,/\b(?:const|let|var|class)\s+([A-Za-z_$][\w$]*)/g,/([A-Za-z_$][\w$]*)\s*[:=]\s*(?:async\s*)?(?:function\b|\([^()]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/g,/\b(?:window|self|globalThis)\.([A-Za-z_$][\w$]*)\s*=/g,/^\s*(?:static\s+)?(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^()]*\)\s*\{/gm,/[{,]\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^()]*\)\s*\{/g];
+ R.forEach(re=>{while((m=re.exec(t)))set.add(m[1])});
+ [/\b(?:const|let|var)\s*[\[{]([^=]*)[\]}]\s*=/g,/function\s*\*?\s*[\w$]*\s*\(([^)]*)\)/g,/\(([^()]*)\)\s*=>/g,/\bimport\s+([^;]*?)\s+from\b/g,/\bcatch\s*\(([^)]*)\)/g].forEach(re=>{while((m=re.exec(t)))add(m[1])});
+ const re2=/([A-Za-z_$][\w$]*)\s*=>/g;while((m=re2.exec(t)))set.add(m[1])}
+function chamadas(txt){const t=semTextos(txt),r=[];let m;const re=/(^|[^.\w$])([A-Za-z_$][\w$]*)\s*\(/g;while((m=re.exec(t))){const n=m[2];if(!RESERV.has(n))r.push([n,t.slice(0,m.index).split('\n').length])}return r}
+function partesJS(nome,t){if(/\.(html?)$/i.test(nome)){const r=[];let m;const re=/<script\b([^>]*)>([\s\S]*?)<\/script>/gi;while((m=re.exec(t))){if(/\bsrc=/.test(m[1])||/type=["']?(text\/(template|x-|babel)|application\/(ld\+)?json)/i.test(m[1]))continue;r.push({t:m[2],base:t.slice(0,m.index+m[0].indexOf('>')+1).split('\n').length-1})}return r}
+ if(/\.(m?js|cjs)$/i.test(nome))return[{t,base:0}];return[]}
+async function testarSintaxe(c){const arq=arquivosDe(c),nomes=Object.keys(arq).sort(),temTS=nomes.some(n=>/\.(tsx?|jsx)$/i.test(n));aviso('🧪 Testando…',8000);
+ const okA=await carregarLib(CDN_ACORN,()=>window.acorn);const okT=temTS?await carregarLib(CDN_TS,()=>window.ts):true;
+ const erros=[],avisos=[],criados=new Set(),usos=[];let bons=0,testados=0;
+ for(const n of nomes){const t=arq[n];let e=null,teste=true;
+  if(/\.json$/i.test(n)){try{JSON.parse(t)}catch(x){e={linha:0,msg:x.message}}}
+  else if(/\.(tsx?|jsx)$/i.test(n)){e=checarTS(t,n);nomesCriados(t,criados);chamadas(t).forEach(([u,l])=>usos.push([u,n,l]))}
+  else if(/\.(css|scss|less)$/i.test(n))e=equilibrio(t);
+  else{const ps=partesJS(n,t);if(!ps.length&&!/\.html?$/i.test(n))teste=false;for(const p of ps){const x=checarJS(p.t);if(x&&!e)e=Object.assign(x,{linha:x.linha+p.base});nomesCriados(p.t,criados);chamadas(p.t).forEach(([u,l])=>usos.push([u,n,l+p.base]))}
+   if(/\.html?$/i.test(n)&&c.tipo==='projeto'){let m;const re=/<(?:script[^>]*\ssrc|link[^>]*\shref)=["']([^"':?#]+)["']/gi;while((m=re.exec(t))){const alvo=resolver(n,m[1]);if(!/^(https?:|\/\/|data:)/.test(m[1])&&/\.(m?js|css)$/i.test(alvo)&&arq[alvo]==null)avisos.push('📂 '+n+' chama "'+m[1]+'", mas esse arquivo NÃO está no projeto')}}}
+  if(!teste)continue;testados++;if(e)erros.push('❌ '+n+(e.linha?' — linha '+e.linha+(e.col?', coluna '+e.col:''):'')+'\n    '+e.msg);else bons++}
+ const faltam={};usos.forEach(([u,n,l])=>{if(criados.has(u)||u in window||/^[A-Z]/.test(u)&&temTS)return;(faltam[u]=faltam[u]||[]).push(n+' linha '+l)});
+ const fl=Object.keys(faltam);
+ const L=['🧪 Teste de sintaxe e ligação — '+c.nome,'(sem IA · '+(okA?'leitor completo':'leitor simples, sem internet')+(temTS?(okT?' · TSX conferido':' · TSX só nas chaves: sem internet'):'')+')','',
+  (bons?'✅ '+bons+' de '+testados+' arquivo(s)/parte(s) sem erro de escrita':'')];
+ if(erros.length)L.push('','ERROS DE ESCRITA (a tela quebra por causa disso):',...erros);
+ if(fl.length)L.push('','⚠️ PODE ESTAR FALTANDO (é chamada, mas não achei onde é criada):',...fl.slice(0,40).map(u=>'  • '+u+'  — usada em '+faltam[u].slice(0,2).join('; ')+(faltam[u].length>2?' (+'+(faltam[u].length-2)+')':'')),fl.length>40?'  … e mais '+(fl.length-40):'','  (pode ser de uma biblioteca de fora, ex.: JSZip, pdfjs — aí está certo.)');
+ if(avisos.length)L.push('',...avisos);
+ if(!erros.length&&!fl.length&&!avisos.length)L.push('','🎉 Nada de errado na escrita nem nas ligações. Agora é ▶ Testar para ver se FAZ o que devia.');
+ L.push('','ℹ️ Este teste vê se o código está BEM ESCRITO e LIGADO. Se faz a coisa certa, só ▶ Testar mostra.');
+ $('#verNome').textContent='🧪 '+c.nome;$('#verTxt').textContent=L.filter(x=>x!=='').join('\n').replace(/\n(ERROS|⚠️|🎉|ℹ️|📂)/g,'\n\n$1');$('#pVer').hidden=false;aviso(erros.length?'❌ '+erros.length+' erro(s) de escrita':'✅ Teste feito',3000)}
+/* ---------- ▶ Testar só os pedaços marcados ---------- */
+function paginaPedacos(c){const p=(c.pedacos||[]).filter(x=>!ehReact(x.arq));const ordem=Object.keys(arquivosDe(c));p.sort((a,b)=>ordem.indexOf(a.arq)-ordem.indexOf(b.arq)||a.de-b.de);
+ const css=p.filter(x=>x.tipo==='estilo').map(x=>x.codigo).join('\n'),tela=p.filter(x=>x.tipo==='tela').map(x=>x.codigo).join('\n'),js=p.filter(x=>x.tipo!=='estilo'&&x.tipo!=='tela'&&x.tipo!=='parte'&&x.tipo!=='arquivo').map(x=>'/* '+x.arq+' → '+x.nome+' */\n'+x.codigo).join('\n\n');
+ return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+CALCO+'<style>'+css+'</style></head><body>'+tela+'<script>'+segScript(js)+'<\/script></body></html>'}
+function acharPedaco(c,nome){const arq=arquivosDe(c);for(const n of Object.keys(arq)){if(!/\.(html?|m?jsx?|cjs|tsx?)$/i.test(n))continue;const b=blocosDe(n,arq[n]).find(x=>x.nome===nome);if(b)return n+', linhas '+b.de+'–'+b.ate}return ''}
+$('#pdTestar').onclick=()=>{const c=pdAtual.c;if(!(c.pedacos||[]).length)return aviso('Marque pelo menos um pedaço com 📌 primeiro.');
+ if(c.pedacos.every(x=>ehReact(x.arq)))return aviso('Pedaços de React/TSX não rodam sozinhos aqui. Use ▶ Testar na tela inteira.',5000);
+ tAtual={c,pag:null,pedacos:true};$('#tNome').textContent='▶ só os 📌 de '+c.nome;$('#tPag').hidden=true;$('#pTeste').hidden=false;rodar()};
+/* ---------- ▶ Testar (playground, sem IA) ---------- */
+const CALCO='<script>(function(){function mk(){var m={};return{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}}try{localStorage.getItem("x")}catch(e){try{Object.defineProperty(window,"localStorage",{value:mk()});Object.defineProperty(window,"sessionStorage",{value:mk()})}catch(_){}}function av(t){try{parent.postMessage({cestaErro:String(t)},"*")}catch(_){}}window.addEventListener("error",function(e){av((e.message||"erro")+(e.lineno?" (linha "+e.lineno+")":""))});window.addEventListener("unhandledrejection",function(e){av("promessa: "+(e.reason&&e.reason.message||e.reason))})})()<\/script>';
+const segScript=t=>t.replace(/<\/script/gi,'<\\/script');
+function resolver(base,rel){const pt=(base.includes('/')?base.slice(0,base.lastIndexOf('/')+1):'')+rel.replace(/^\.\//,'');const out=[];pt.split('/').forEach(x=>{if(x==='..')out.pop();else if(x&&x!=='.')out.push(x)});return out.join('/')}
+const CDN_TS='https://cdn.jsdelivr.net/npm/typescript@5.6.3/lib/typescript.js',CDN_R='https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js',CDN_RD='https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js',CDN_TW='https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4';
+const ehReact=n=>/\.(tsx|jsx)$/i.test(n);
+function paginaReact(arq,entrada){const cod={};let tam=0;for(const[k,v]of Object.entries(arq)){if(/\.(m?[jt]sx?|cjs|css|json)$/i.test(k)&&!/(^|\/)(node_modules|dist|build)\//.test(k)&&!/\.(test|spec|d)\.[jt]sx?$/.test(k)){cod[k]=v;tam+=v.length}}
+ const alias=['client/src/','src/','app/',''].filter(a=>!a||Object.keys(cod).some(k=>k.startsWith(a)));
+ const dados=JSON.stringify({cod,alias,entrada}).replace(/<\//g,'<\\/').replace(/<!-{2}/g,'<\\!-'+'-');
+ return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="'+CDN_TW+'"><\/script><script src="'+CDN_R+'"><\/script><script src="'+CDN_RD+'"><\/script><script src="'+CDN_TS+'"><\/script></head><body><div id="root"></div><script>var D='+dados+';<\/script><script>'+
+ '(function(){var av=function(t){try{parent.postMessage({cestaErro:String(t)},"*")}catch(_){}};if(!window.React||!window.ts){document.body.innerHTML="<p style=\\"font:15px sans-serif;padding:16px\\">Para ver projeto React/TSX precisa de internet (carrega o React e o TypeScript na hora).</p>";return}'+
+ 'var faltou={};function mk(n){var f=function(p){if(p&&typeof p==="object"&&p.children!==undefined)return React.createElement(React.Fragment,null,p.children);return S};return new Proxy(f,{get:function(t,k){if(k==="__esModule")return true;if(k===Symbol.toPrimitive||k==="toString"||k==="valueOf")return function(){return ""};if(k==="$$typeof"||k==="then"||k===Symbol.iterator&&0)return undefined;if(k==="prototype")return t.prototype;if(k==="displayName")return n;if(k==="length")return 0;return S},apply:function(t,th,a){return f.apply(th,a)},construct:function(){return S}})}var S=mk("simulado");'+
+ 'var JSXR={jsx:function(t,p,k){return React.createElement(t,Object.assign({},p,k!=null?{key:k}:{}))},Fragment:React.Fragment};JSXR.jsxs=JSXR.jsx;JSXR.jsxDEV=JSXR.jsx;'+
+ 'var EXT={"react":React,"react-dom":ReactDOM,"react-dom/client":ReactDOM,"react/jsx-runtime":JSXR,"react/jsx-dev-runtime":JSXR};var C=D.cod,cache={};'+
+ 'function junta(b,r){var p=(b.indexOf("/")>=0?b.slice(0,b.lastIndexOf("/")+1):"")+r,o=[];p.split("/").forEach(function(x){if(x==="..")o.pop();else if(x&&x!==".")o.push(x)});return o.join("/")}'+
+ 'function acha(de,r){if(!de&&C[r]!=null)return r;var cs=[];if(r.indexOf("@/")===0)D.alias.forEach(function(a){cs.push(a+r.slice(2))});else if(r[0]===".")cs.push(junta(de,r));else if(r[0]==="/")cs.push(r.slice(1));else if(r.indexOf("~/")===0)D.alias.forEach(function(a){cs.push(a+r.slice(2))});var ex=["",".tsx",".ts",".jsx",".js",".json",".css","/index.tsx","/index.ts","/index.jsx","/index.js"];for(var i=0;i<cs.length;i++)for(var j=0;j<ex.length;j++)if(C[cs[i]+ex[j]]!=null)return cs[i]+ex[j];return null}'+
+ 'function req(de,r){if(EXT[r])return EXT[r];var p=acha(de,r);if(!p){faltou[r]=1;return S}if(cache[p])return cache[p].exports;var m=cache[p]={exports:{}},src=C[p];'+
+ 'if(/\\.css$/.test(p)){var st=document.createElement("style");if(/@apply|@theme|@layer/.test(src))st.type="text/tailwindcss";st.textContent=src.replace(/@tailwind[^;]*;/g,"");document.head.appendChild(st);return m.exports}if(/\\.json$/.test(p)){m.exports=JSON.parse(src);return m.exports}'+
+ 'var js=ts.transpileModule(src.replace(/import\\.meta\\.env/g,"({})").replace(/import\\.meta/g,"({})"),{fileName:p,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2019,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;'+
+ 'try{new Function("require","module","exports","React","process",js)(function(x){return req(p,x)},m,m.exports,React,{env:{NODE_ENV:"development"}})}catch(e){av(p+": "+e.message)}return m.exports}'+
+ 'var Caixa=function(P){React.Component.call(this,P);this.state={e:null}};Caixa.prototype=Object.create(React.Component.prototype);Caixa.getDerivedStateFromError=function(e){return{e:e}};Caixa.prototype.componentDidCatch=function(e){av("ao desenhar: "+e.message)};Caixa.prototype.render=function(){return this.state.e?React.createElement("pre",{style:{color:"#cf222e",padding:12,whiteSpace:"pre-wrap"}},"Esta tela quebrou na prévia: "+this.state.e.message):this.props.children};'+
+ 'var mod=req("",D.entrada),Comp=mod&&mod.default;if(typeof Comp!=="function"&&mod)for(var k in mod)if(typeof mod[k]==="function"&&/^[A-Z]/.test(k)){Comp=mod[k];break}'+
+ 'if(typeof Comp!=="function"){document.getElementById("root").innerHTML="<p style=\\"font:15px sans-serif;padding:16px\\">Este arquivo não tem uma tela (componente) para mostrar. Escolha outro arquivo .tsx em cima.</p>"}else ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Caixa,null,React.createElement(Comp)));'+
+ 'setTimeout(function(){var f=Object.keys(faltou);if(f.length)av("ℹ️ Prévia aproximada. Simulados (não carregam aqui): "+f.slice(0,12).join(", ")+(f.length>12?"…":""))},800)})()<\/script></body></html>'}
+function montarPagina(c,pag){let html,arq=null;
+ if(pag&&ehReact(pag))return paginaReact(arquivosDe(c),pag);
+ if(c.tipo!=='projeto'&&ehReact(c.nome))return paginaReact(arquivosDe(c),c.nome);
+ if(c.tipo==='projeto'){arq=c.arquivos;html=arq[pag]||''}
+ else if(/\.html?$/i.test(c.nome)||/^\s*<(!doctype|html|head|body|div|script)/i.test(c.texto))html=c.texto;
+ else if(/\.m?js$/i.test(c.nome))html='<!doctype html><meta charset="utf-8"><body><p style="font:14px sans-serif;color:#57606a">JS rodando sozinho (sem página). Erros aparecem em vermelho acima.</p><script>'+segScript(c.texto)+'<\/script>';
+ else return null;
+ if(arq){html=html.replace(/<script([^>]*?)\ssrc=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(m,a,src,b)=>{if(/^(https?:|\/\/|data:)/i.test(src))return m;const t=arq[resolver(pag,src.split(/[?#]/)[0])];return t==null?m:'<script'+a+b+'>'+segScript(t)+'<\/script>'});
+  html=html.replace(/<link([^>]*?)href=["']([^"']+)["']([^>]*)>/gi,(m,a,href,b)=>{if(!/stylesheet/i.test(a+b)||/^(https?:|\/\/|data:)/i.test(href))return m;const t=arq[resolver(pag,href.split(/[?#]/)[0])];return t==null?m:'<style>'+t+'</style>'})}
+ return /<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+CALCO):CALCO+html}
+let tAtual=null;
+function testar(c){const pags=c.tipo==='projeto'?Object.keys(c.arquivos).filter(p=>/\.html?$/i.test(p)&&!/(^|\/)client\/index\.html$/.test(p)||ehReact(p)&&!/(^|\/)(components\/ui|hooks|lib)\//.test(p)).sort((a,b)=>(/\.html?$/i.test(b)-/\.html?$/i.test(a))||(/(^|\/)(index\.html?|App\.[jt]sx)$/i.test(b)-/(^|\/)(index\.html?|App\.[jt]sx)$/i.test(a))||a.split('/').length-b.split('/').length):[];
+ if(c.tipo==='projeto'&&!pags.length)return aviso('Este projeto não tem página .html nem tela .tsx para testar. Use 👁 para ver os arquivos.',5000);
+ if(c.tipo!=='projeto'&&montarPagina(c)==null)return aviso('Este tipo de arquivo não roda sozinho. Use 👁 para ver o código.',5000);
+ tAtual={c,pag:pags[0]};$('#tNome').textContent='▶ '+c.nome;const sel=$('#tPag');sel.hidden=pags.length<2;sel.innerHTML=pags.map(p=>'<option value="'+esc(p)+'">'+(ehReact(p)?'⚛️ ':'📄 ')+esc(p)+'</option>').join('');
+ $('#pTeste').hidden=false;rodar()}
+function rodar(){const h=tAtual.pedacos?paginaPedacos(tAtual.c):montarPagina(tAtual.c,tAtual.pag);$('#tErro').hidden=true;$('#tErro').textContent='';$('#tFrame').srcdoc=h||'<p>Nada para mostrar.</p>'}
+$('#tPag').onchange=e=>{tAtual.pag=e.target.value;rodar()};$('#tRe').onclick=rodar;
+$('#tX').onclick=()=>{$('#pTeste').hidden=true;$('#tFrame').srcdoc='';tAtual=null};
+$('#tAba').onclick=()=>{const u=URL.createObjectURL(new Blob([tAtual.pedacos?paginaPedacos(tAtual.c):montarPagina(tAtual.c,tAtual.pag)],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)aviso('O aparelho bloqueou a outra aba. Use o teste aqui mesmo.',5000);setTimeout(()=>URL.revokeObjectURL(u),60000)};
+window.addEventListener('message',e=>{if(e.source!==$('#tFrame').contentWindow||!e.data||!e.data.cestaErro)return;const b=$('#tErro');b.hidden=false;const info=/^ℹ️/.test(e.data.cestaErro);b.style.background=info&&!/❌/.test(b.textContent)?'#ddf4ff':'';b.style.color=info&&!/❌/.test(b.textContent)?'#0969da':'';b.textContent=(b.textContent?b.textContent+'\n':info?'':'❌ Erro neste código:\n')+e.data.cestaErro;
+ const m=/([A-Za-z_$][\w$]*) is not defined/.exec(e.data.cestaErro);if(m&&tAtual&&tAtual.pedacos){const onde=acharPedaco(tAtual.c,m[1]);b.textContent+='\n💡 '+(onde?'Falta o pedaço «'+m[1]+'» ('+onde+'). Marque ele em 🧩 Pedaços e teste de novo.':'«'+m[1]+'» não existe em nenhum arquivo deste código (pode ser de outro código ou de biblioteca).')}});
+/* ---------- 🎤 falar (do aparelho; sem IA) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function ouvir(alvo,bt){if(rec){try{rec.stop()}catch(e){}return}if(!SR)return aviso('🎤 Aqui não tem microfone de voz. Use o 🎤 do TECLADO do celular dentro da caixa.',6000);
+ rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=false;bt.classList.add('gravando');
+ rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;if(t){alvo.value=(alvo.value?alvo.value.replace(/\s*$/,' '):'')+t.trim();alvo.dispatchEvent(new Event('input',{bubbles:true}))}};
+ rec.onerror=e=>{if(/network|not-allowed|service-not-allowed|audio-capture/.test(e.error))aviso('🎤 O microfone daqui não funciona (APK/PC). Use o 🎤 do TECLADO dentro da caixa.',6000)};
+ rec.onend=()=>{rec=null;bt.classList.remove('gravando')};try{rec.start();aviso('🎤 Pode falar… toque 🎤 de novo para parar.')}catch(e){rec=null;bt.classList.remove('gravando')}}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-mic]');if(b&&!b.closest('#codigos'))ouvir($('#'+b.dataset.mic),b)});
+/* ---------- o PEDIDO (o que vai para o Claude) ---------- */
+const PRI={essencial:'🔴 ESSENCIAL',bom:'🟡 Bom ter',talvez:'⚪ Talvez'};
+const nomeArq=c=>c.nome.replace(/[^\w.\-]+/g,'_');
+function pedido(){const L=['# 🧺 PEDIDO — '+(C.nome||'App novo'),'','> Feito na Cesta de Ideias em '+new Date().toLocaleString('pt-BR')+'. Os códigos estão na pasta `codigos/`.','',
+ '## 🎯 O app que eu quero',C.objetivo||'(não escrevi)','',
+ '## 🚫 O que eu NÃO quero',C.naoquero||'(não escrevi)','',
+ '## 📱 Onde vai rodar',{celular:'Celular (APK/PWA)',pc:'PC (programa)',ambos:'Celular e PC'}[C.onde]||C.onde,'',
+ '## 🧩 De cada código'];
+ C.codigos.forEach((c,i)=>{L.push('','### '+(i+1)+'. '+c.nome+'  ·  '+PRI[c.pri],'- Arquivo: `codigos/'+nomeArq(c)+(c.tipo==='projeto'?'/` (projeto com '+Object.keys(c.arquivos).length+' arquivos)':'`'),'- ⭐ **O que tem de bom:** '+(c.bom||'(não escrevi)'),'- 🎯 **O que eu quero dele:** '+(c.quero||'(não escrevi)'),'- '+(c.ok?'✅ Conferi rodando: é este o código certo.':'☐ Não conferi rodando.'));
+  (c.pedacos||[]).forEach((x,k)=>L.push('- 📌 **Pedaço '+(k+1)+':** `'+x.arq+'` → **'+x.nome+'** ('+x.tipo+', linhas '+x.de+'–'+x.ate+') · arquivo `pedacos/'+nomeArq(c)+'/'+String(k+1).padStart(2,'0')+'.txt`','  - O que quero dele: '+(x.nota||'(não escrevi)')))});
+ L.push('','## 📌 Para quem for montar','- Siga o que está acima; o que é 🔴 ESSENCIAL vem primeiro.','- Use as funções que JÁ existem nos códigos; não invente o que não está lá. Se faltar algo, diga o que falta.','- Modular (um arquivo por função), tema claro, sem trava de rolagem, sem janelinhas, abre pelo index.html sem servidor.','- Chaves de IA ficam só no aparelho (nunca em backup ou GitHub).');
+ return L.join('\n')}
+$('#bPedido').onclick=()=>{$('#verNome').textContent='👁 PEDIDO.md (é isto que vai no pacote)';$('#verTxt').textContent=pedido();$('#pVer').hidden=false};
+/* ---------- 📦 pacote .zip ---------- */
+function baixar(nome,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#bZip').onclick=async()=>{if(!C.codigos.length&&!C.objetivo)return aviso('A cesta está vazia: conte o app (🎯) e ponha códigos (📎).');
+ try{await carregarZip();const z=new JSZip();z.file('PEDIDO.md',pedido());z.file('cesta.json',JSON.stringify({app:'cesta-ideias',versao:'22/12-D',nome:C.nome,objetivo:C.objetivo,naoquero:C.naoquero,onde:C.onde,codigos:C.codigos.map(c=>({id:c.id,nome:c.nome,tipo:c.tipo,bom:c.bom,quero:c.quero,pri:c.pri,ok:!!c.ok,pedacos:c.pedacos||[]}))},null,1));
+  C.codigos.forEach(c=>(c.pedacos||[]).forEach((x,k)=>z.file('pedacos/'+nomeArq(c)+'/'+String(k+1).padStart(2,'0')+'.txt','// '+x.arq+' → '+x.nome+' (linhas '+x.de+'–'+x.ate+')\n// O que quero: '+(x.nota||'')+'\n\n'+x.codigo)));
+  C.codigos.forEach(c=>{if(c.tipo==='projeto')Object.entries(c.arquivos).forEach(([p,t])=>z.file('codigos/'+nomeArq(c)+'/'+p,t));else z.file('codigos/'+nomeArq(c),c.texto)});
+  const nome=(C.nome||'cesta').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'cesta';
+  baixar('pedido-'+nome+'-'+new Date().toISOString().slice(0,10)+'.zip',await z.generateAsync({type:'blob'}));aviso('📦 Pacote baixado. Mande esse .zip para o Claude.',5000)}catch(e){aviso('❌ '+e.message,6000)}};
+/* ---------- importar um pacote para continuar ---------- */
+$('#bMais').onclick=()=>$('#pMais').hidden=false;$('#maisX').onclick=()=>$('#pMais').hidden=true;
+$('#bImpZip').onclick=()=>$('#fImpZip').click();
+$('#fImpZip').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await carregarZip();const z=await JSZip.loadAsync(f);const j=z.file('cesta.json');if(!j)throw new Error('não é um pacote da Cesta');const d=JSON.parse(await j.async('string'));
+ if((C.codigos.length||C.objetivo)&&!confirm('Trocar a cesta atual por este pacote? (baixe a atual antes, se quiser guardar)'))return;
+ const cods=[];for(const c of d.codigos){const base='codigos/'+nomeArq(c);if(c.tipo==='projeto'){const arq={};const ps=[];z.forEach((p,o)=>{if(!o.dir&&p.startsWith(base+'/'))ps.push([p.slice(base.length+1),o])});for(const[p,o]of ps)arq[p]=await o.async('string');cods.push(Object.assign({},c,{arquivos:arq}))}else{const o=z.file(base);cods.push(Object.assign({},c,{texto:o?await o.async('string'):''}))}}
+ C={nome:d.nome||'',objetivo:d.objetivo||'',naoquero:d.naoquero||'',onde:d.onde||'ambos',codigos:cods};salvar();encher();$('#pMais').hidden=true;aviso('📂 Pacote aberto: continue de onde parou.')}catch(er){aviso('❌ '+er.message,6000)}};
+$('#bLimpar').onclick=async()=>{if(!confirm('Apagar TUDO desta cesta (o app e os códigos)?'))return;C={nome:'',objetivo:'',naoquero:'',onde:'ambos',codigos:[]};await guardar('cesta',C);encher();$('#pMais').hidden=true};
+/* ---------- 📲 virar app (PWA) ---------- */
+$('#bPwa').onclick=async()=>{try{await carregarZip();const z=new JSZip();z.file('index.html',FONTE);
+ z.file('manifest.json',JSON.stringify({name:'Cesta de Ideias',short_name:'Cesta',start_url:'./index.html',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',icons:[{src:'icon.svg',sizes:'any',type:'image/svg+xml',purpose:'any'}]},null,1));
+ z.file('icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0969da"/><text x="256" y="330" font-size="260" text-anchor="middle">🧺</text></svg>');
+ z.file('sw.js',"const C='cesta-22-12-d';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon.svg'])))});self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});");
+ baixar('cesta-de-ideias-app.zip',await z.generateAsync({type:'blob'}));aviso('📲 Baixado. Publique a pasta (GitHub Pages / seu Hub) ou use no montador de APK.',6000)}catch(e){aviso('❌ '+e.message,6000)}};
+if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- início ---------- */
+function encher(){$('#nome').value=C.nome;$('#objetivo').value=C.objetivo;$('#naoquero').value=C.naoquero;pintarOnde();pintar()}
+ler('cesta').then(d=>{if(d&&d.codigos)C=d;encher()});
+})();
+</script></body></html>
